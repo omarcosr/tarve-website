@@ -3,4 +3,8 @@ export function nativeAssetPath(path: string): string {
   return path;
 }
 
+export function repairAsset(_path: string): boolean {
+  return false;
+}
+
 export default {};
