@@ -465,6 +465,8 @@ h3 {
 }
 
 .hero h1 {
+  /* The field sizes the headline's cells to this box, so it hugs the text instead of the column. */
+  justify-self: start;
   display: grid;
   grid-auto-rows: var(--hl-line);
   font-size: var(--hl-size);
@@ -950,6 +952,10 @@ h3 {
   gap: 4px 16px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+.live-meter span {
+  white-space: nowrap;
 }
 
 .live-meter b {
@@ -4518,7 +4524,25 @@ html.search-open {
 }
 
 @media (max-width: 1080px) {
+  /* The callouts leave the headline's side and follow it, without the leader lines. */
+  .headline {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+
   .hl-notes {
+    grid-auto-rows: auto;
+    gap: 14px;
+  }
+
+  .hl-notes li {
+    display: block;
+    max-width: 560px;
+    margin-left: 0;
+    padding-bottom: 0;
+  }
+
+  .hl-notes li::before {
     display: none;
   }
 
@@ -4582,12 +4606,35 @@ html.search-open {
     --gutter: 20px;
   }
 
+  /* The section links move to a second row that scrolls sideways. */
   .nav {
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    height: auto;
+    min-height: 56px;
+  }
+
+  .brand {
+    height: 56px;
   }
 
   .nav-links {
-    display: none;
+    order: 3;
+    flex: none;
+    width: calc(100% + var(--gutter) * 2);
+    gap: 22px;
+    height: 40px;
+    align-items: center;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    white-space: nowrap;
+    border-top: 1px solid var(--rule);
+    scrollbar-width: none;
+  }
+
+  html:has(.nav-links) {
+    scroll-padding-top: 112px;
   }
 
   .hero-foot {
@@ -4783,7 +4830,16 @@ html.search-open {
   }
 
   .live-stage {
+    width: calc(100% - 24px);
     margin: 12px;
+  }
+
+  /* Lines wider than the screen scroll: a shade at the edge says so while there is more to see. */
+  .code pre {
+    background:
+      linear-gradient(to left, var(--screen) 40%, transparent) right / 32px 100% no-repeat local,
+      linear-gradient(to left, rgba(0, 0, 0, 0.55), transparent) right / 16px 100% no-repeat scroll;
+    background-color: var(--screen);
   }
 
   .nav-actions {
