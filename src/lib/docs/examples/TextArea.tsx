@@ -9,5 +9,5 @@ let notes = "";
   onChange={(value) => {
     notes = value;
   }}
-  style={{ width: 380, height: 160 }}
+  style={{ width: "100%", maxWidth: 380, height: 160 }}
 />;

@@ -1,6 +1,7 @@
 <script lang="ts">
   let { section = "home" }: { section?: string } = $props();
   import ThemeToggle from "./ThemeToggle.svelte";
+  import SearchTrigger from "./search/SearchTrigger.svelte";
 
   const repo = "https://github.com/omarcosr/tarve";
 </script>
@@ -15,17 +16,19 @@
   </a>
   {#if section === "home"}
     <nav class="nav-links" aria-label="Sections">
-      <a href="/#spec">Spec</a>
+      <a href="/#live">Live</a>
       <a href="/#pipeline">Pipeline</a>
-      <a href="/#renderers">Renderers</a>
+      <a href="/#workflow">Workflow</a>
       <a href="/#components">Components</a>
+      <a href="/#faq">FAQ</a>
     </nav>
   {/if}
   <div class="nav-actions">
+    <SearchTrigger />
     <a href="/showcase" class:active={section === "showcase"} aria-current={section === "showcase" ? "page" : undefined}>Showcase</a>
     <a href="/docs" class:active={section === "docs"} aria-current={section === "docs" ? "page" : undefined}>Docs</a>
     <a href={repo}>GitHub</a>
-    <a href="https://www.npmjs.com/package/@tarve/core">npm</a>
+    <a class="nav-npm" href="https://www.npmjs.com/package/@tarve/core">npm</a>
     <ThemeToggle />
   </div>
 </header>

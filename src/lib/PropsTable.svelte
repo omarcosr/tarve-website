@@ -21,8 +21,8 @@
             {#if !prop.optional}<span class="prop-required">required</span>{/if}
             {#if prop.doc}<p class="prop-doc">{prop.doc}</p>{/if}
           </td>
-          <td><code class="prop-type">{prop.type}</code></td>
-          <td>
+          <td data-label="Type"><code class="prop-type">{prop.type}</code></td>
+          <td data-label="Default">
             {#if prop.default}<code class="prop-default">{prop.default}</code>{:else}<span class="prop-none">—</span>{/if}
           </td>
         </tr>

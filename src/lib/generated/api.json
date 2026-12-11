@@ -3,7 +3,7 @@
     {
       "name": "Accordion",
       "source": "packages/core/src/controls.ts",
-      "line": 209,
+      "line": 214,
       "generic": false,
       "propsType": "AccordionProps",
       "props": [
@@ -29,6 +29,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -79,6 +80,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -167,6 +169,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -257,6 +260,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -297,6 +301,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -362,6 +367,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -414,6 +420,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -430,7 +437,7 @@
     {
       "name": "Badge",
       "source": "packages/core/src/controls.ts",
-      "line": 149,
+      "line": 150,
       "generic": false,
       "propsType": "BadgeProps",
       "props": [
@@ -447,6 +454,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -485,6 +493,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -532,6 +541,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -600,6 +610,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -642,6 +653,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -715,6 +727,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -733,7 +746,7 @@
     {
       "name": "Card",
       "source": "packages/core/src/controls.ts",
-      "line": 137,
+      "line": 138,
       "generic": false,
       "propsType": "CardProps",
       "props": [
@@ -747,7 +760,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
@@ -785,6 +798,7 @@
           "name": "focusable",
           "type": "boolean",
           "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`).",
           "from": "ViewProps"
         },
         {
@@ -802,6 +816,20 @@
           "name": "justify",
           "type": "Style[\"justify\"]",
           "optional": true,
+          "from": "ViewProps"
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command).",
+          "from": "ViewProps"
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it.",
           "from": "ViewProps"
         },
         {
@@ -849,14 +877,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -923,6 +954,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -986,6 +1018,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -1004,7 +1037,7 @@
     {
       "name": "Checkbox",
       "source": "packages/core/src/controls.ts",
-      "line": 16,
+      "line": 17,
       "generic": false,
       "propsType": "CheckboxProps",
       "props": [
@@ -1035,6 +1068,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -1119,6 +1153,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -1172,6 +1207,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -1188,7 +1224,7 @@
     {
       "name": "Column",
       "source": "packages/core/src/components/layout.ts",
-      "line": 51,
+      "line": 59,
       "generic": false,
       "propsType": "ViewProps",
       "props": [
@@ -1201,7 +1237,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable)."
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`."
         },
         {
           "name": "children",
@@ -1228,7 +1264,8 @@
         {
           "name": "focusable",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`)."
         },
         {
           "name": "gap",
@@ -1239,6 +1276,18 @@
           "name": "justify",
           "type": "Style[\"justify\"]",
           "optional": true
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command)."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it."
         },
         {
           "name": "onOutsideClick",
@@ -1275,14 +1324,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -1378,6 +1430,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -1396,7 +1449,7 @@
     {
       "name": "Command",
       "source": "packages/core/src/popups.ts",
-      "line": 649,
+      "line": 654,
       "generic": false,
       "propsType": "CommandProps",
       "props": [
@@ -1458,6 +1511,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -1476,7 +1530,7 @@
     {
       "name": "CommandPalette",
       "source": "packages/core/src/popups.ts",
-      "line": 772,
+      "line": 777,
       "generic": false,
       "propsType": "CommandPaletteProps",
       "props": [
@@ -1573,6 +1627,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -1652,6 +1707,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -1672,7 +1728,7 @@
       "name": "DataGrid",
       "summary": "Virtualized controlled data grid with local/manual sort, filtering and row selection.",
       "source": "packages/core/src/desktop-controls.ts",
-      "line": 213,
+      "line": 228,
       "generic": true,
       "propsType": "DataGridProps<T>",
       "props": [
@@ -1784,6 +1840,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -1846,6 +1903,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -1943,6 +2001,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2032,6 +2091,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2115,6 +2175,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2161,6 +2222,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2235,6 +2297,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2320,6 +2383,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2404,6 +2468,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2456,6 +2521,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2548,6 +2614,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2588,7 +2655,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
@@ -2627,6 +2694,7 @@
           "name": "focusable",
           "type": "boolean",
           "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`).",
           "from": "ViewProps"
         },
         {
@@ -2652,6 +2720,20 @@
           "type": "string",
           "optional": true,
           "doc": "Glass boxes with the same key fuse like drops of liquid: where two come within\n`blend` px of each other their shapes bridge smoothly, as one surface. The first\nbox of the key in tree order paints the surface: its tint, material and `blend`\nare the surface's, the others contribute only their shape (up to 8 per key)."
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command).",
+          "from": "ViewProps"
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it.",
+          "from": "ViewProps"
         },
         {
           "name": "onOutsideClick",
@@ -2720,14 +2802,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -2784,6 +2869,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2841,6 +2927,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2906,6 +2993,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -2992,9 +3080,14 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
+        "onEscape",
+        "onFocus",
         "onHighlight",
+        "onKeyDown",
         "onPaste",
         "onPointerLeave",
         "onPointerMove",
@@ -3037,6 +3130,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -3103,6 +3197,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -3165,6 +3260,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -3191,6 +3287,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -3233,6 +3330,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -3303,7 +3401,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
@@ -3341,6 +3439,7 @@
           "name": "focusable",
           "type": "boolean",
           "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`).",
           "from": "PressableProps"
         },
         {
@@ -3371,6 +3470,7 @@
           "name": "onBlur",
           "type": "() => void",
           "optional": true,
+          "doc": "It lost keyboard focus.",
           "from": "PressableProps"
         },
         {
@@ -3389,6 +3489,14 @@
           "name": "onEscape",
           "type": "() => void",
           "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command).",
+          "from": "PressableProps"
+        },
+        {
+          "name": "onFocus",
+          "type": "() => void",
+          "optional": true,
+          "doc": "It took keyboard focus.",
           "from": "PressableProps"
         },
         {
@@ -3401,6 +3509,7 @@
           "name": "onKeyDown",
           "type": "(key: string) => void",
           "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it.",
           "from": "PressableProps"
         },
         {
@@ -3456,6 +3565,7 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onDragEnd",
@@ -3495,7 +3605,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
@@ -3528,6 +3638,7 @@
           "name": "focusable",
           "type": "boolean",
           "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`).",
           "from": "ViewProps"
         },
         {
@@ -3558,6 +3669,20 @@
           "name": "keyForItem",
           "type": "(item: T, index: number) => string | number",
           "optional": true
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command).",
+          "from": "ViewProps"
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it.",
+          "from": "ViewProps"
         },
         {
           "name": "onOutsideClick",
@@ -3628,14 +3753,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -3683,6 +3811,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -3715,6 +3844,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -3762,6 +3892,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -3828,6 +3959,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -3875,6 +4007,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -3960,6 +4093,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -4025,6 +4159,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -4079,6 +4214,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -4128,7 +4264,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
@@ -4162,6 +4298,7 @@
           "name": "focusable",
           "type": "boolean",
           "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`).",
           "from": "ViewProps"
         },
         {
@@ -4187,6 +4324,20 @@
           "type": "number",
           "optional": true,
           "doc": "Space available on the main axis, in logical px (border box). When set, the box sizes to its\nitems up to `max` (`maxWidth`/`maxHeight`) and decides what fits against `max` instead of\nits measured size, so it works in a container that grows with its content (a dock, a taskbar)."
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command).",
+          "from": "ViewProps"
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it.",
+          "from": "ViewProps"
         },
         {
           "name": "onOutsideClick",
@@ -4233,14 +4384,17 @@
         "dropTarget",
         "fileDropTarget",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -4293,6 +4447,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -4414,6 +4569,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -4432,7 +4588,7 @@
     {
       "name": "Portal",
       "source": "packages/core/src/components/layout.ts",
-      "line": 62,
+      "line": 70,
       "generic": false,
       "propsType": "PortalProps",
       "props": [
@@ -4446,7 +4602,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
@@ -4479,6 +4635,7 @@
           "name": "focusable",
           "type": "boolean",
           "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`).",
           "from": "ViewProps"
         },
         {
@@ -4491,6 +4648,20 @@
           "name": "justify",
           "type": "Style[\"justify\"]",
           "optional": true,
+          "from": "ViewProps"
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command).",
+          "from": "ViewProps"
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it.",
           "from": "ViewProps"
         },
         {
@@ -4533,14 +4704,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -4557,7 +4731,7 @@
     {
       "name": "Pressable",
       "source": "packages/core/src/components/pressable.ts",
-      "line": 24,
+      "line": 26,
       "generic": false,
       "propsType": "PressableProps",
       "props": [
@@ -4571,7 +4745,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
@@ -4613,7 +4787,8 @@
         {
           "name": "focusable",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`)."
         },
         {
           "name": "gap",
@@ -4635,7 +4810,8 @@
         {
           "name": "onBlur",
           "type": "() => void",
-          "optional": true
+          "optional": true,
+          "doc": "It lost keyboard focus."
         },
         {
           "name": "onClick",
@@ -4650,7 +4826,14 @@
         {
           "name": "onEscape",
           "type": "() => void",
-          "optional": true
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command)."
+        },
+        {
+          "name": "onFocus",
+          "type": "() => void",
+          "optional": true,
+          "doc": "It took keyboard focus."
         },
         {
           "name": "onHover",
@@ -4660,7 +4843,8 @@
         {
           "name": "onKeyDown",
           "type": "(key: string) => void",
-          "optional": true
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it."
         },
         {
           "name": "onLongPress",
@@ -4715,6 +4899,7 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onDragEnd",
@@ -4742,7 +4927,7 @@
     {
       "name": "Progress",
       "source": "packages/core/src/controls.ts",
-      "line": 170,
+      "line": 171,
       "generic": false,
       "propsType": "ProgressProps",
       "props": [
@@ -4769,6 +4954,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -4844,6 +5030,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -4863,7 +5050,7 @@
     {
       "name": "RadioGroup",
       "source": "packages/core/src/controls.ts",
-      "line": 85,
+      "line": 86,
       "generic": false,
       "propsType": "RadioGroupProps",
       "props": [
@@ -4900,6 +5087,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -4984,6 +5172,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -5000,7 +5189,7 @@
     {
       "name": "Row",
       "source": "packages/core/src/components/layout.ts",
-      "line": 47,
+      "line": 55,
       "generic": false,
       "propsType": "ViewProps",
       "props": [
@@ -5013,7 +5202,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable)."
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`."
         },
         {
           "name": "children",
@@ -5040,7 +5229,8 @@
         {
           "name": "focusable",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`)."
         },
         {
           "name": "gap",
@@ -5051,6 +5241,18 @@
           "name": "justify",
           "type": "Style[\"justify\"]",
           "optional": true
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command)."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it."
         },
         {
           "name": "onOutsideClick",
@@ -5087,14 +5289,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -5125,7 +5330,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
@@ -5158,6 +5363,7 @@
           "name": "focusable",
           "type": "boolean",
           "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`).",
           "from": "ViewProps"
         },
         {
@@ -5176,6 +5382,20 @@
           "name": "justify",
           "type": "Style[\"justify\"]",
           "optional": true,
+          "from": "ViewProps"
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command).",
+          "from": "ViewProps"
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it.",
           "from": "ViewProps"
         },
         {
@@ -5240,14 +5460,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -5280,7 +5503,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
@@ -5313,6 +5536,7 @@
           "name": "focusable",
           "type": "boolean",
           "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`).",
           "from": "ViewProps"
         },
         {
@@ -5332,6 +5556,20 @@
           "name": "justify",
           "type": "Style[\"justify\"]",
           "optional": true,
+          "from": "ViewProps"
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command).",
+          "from": "ViewProps"
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it.",
           "from": "ViewProps"
         },
         {
@@ -5398,14 +5636,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -5483,6 +5724,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -5502,7 +5744,7 @@
     {
       "name": "Separator",
       "source": "packages/core/src/controls.ts",
-      "line": 164,
+      "line": 165,
       "generic": false,
       "propsType": "SeparatorProps",
       "props": [
@@ -5519,6 +5761,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -5601,6 +5844,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -5678,6 +5922,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -5725,6 +5970,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -5741,7 +5987,7 @@
     {
       "name": "Slider",
       "source": "packages/core/src/controls.ts",
-      "line": 117,
+      "line": 118,
       "generic": false,
       "propsType": "SliderProps",
       "props": [
@@ -5797,6 +6043,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -5839,6 +6086,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -5856,15 +6104,39 @@
       "name": "Surface",
       "summary": "`<surface>` as a component.",
       "source": "packages/core/src/surface.ts",
-      "line": 53,
+      "line": 68,
       "generic": false,
       "propsType": "SurfaceProps",
       "props": [
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "optional": true,
+          "doc": "With `focusable`: focus it when it first appears (HTML `autofocus`)."
+        },
+        {
+          "name": "focusable",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Takes keyboard focus (a press, Tab, `app.focus`) without being a button: Enter and Space are no\r\nclicks and no focus ring is drawn by default; keys reach `onKeyDown` and `keyboardEvents`. Focusing\r\nit takes focus away from a text field. `focusable` does the same on a View, Row or Column."
+        },
         {
           "name": "native",
           "type": "boolean",
           "optional": true,
           "doc": "Linux on X11: an `X11Window` child the producer draws into instead of frames (faster; above the UI)."
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it."
         },
         {
           "name": "onSurface",
@@ -5878,8 +6150,11 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -5969,6 +6244,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6033,7 +6309,7 @@
     {
       "name": "Switch",
       "source": "packages/core/src/controls.ts",
-      "line": 39,
+      "line": 40,
       "generic": false,
       "propsType": "SwitchProps",
       "props": [
@@ -6070,6 +6346,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6125,6 +6402,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6143,7 +6421,7 @@
     {
       "name": "Tabs",
       "source": "packages/core/src/controls.ts",
-      "line": 186,
+      "line": 191,
       "generic": false,
       "propsType": "TabsProps",
       "props": [
@@ -6169,6 +6447,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6222,6 +6501,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6306,9 +6586,14 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
+        "onEscape",
+        "onFocus",
         "onHighlight",
+        "onKeyDown",
         "onPaste",
         "onPointerLeave",
         "onPointerMove",
@@ -6349,7 +6634,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
@@ -6388,6 +6673,7 @@
           "name": "focusable",
           "type": "boolean",
           "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`).",
           "from": "ViewProps"
         },
         {
@@ -6425,6 +6711,20 @@
           "type": "() => void",
           "optional": true,
           "doc": "Draws a back arrow before the title that calls this: the usual top bar of a pushed screen."
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command).",
+          "from": "ViewProps"
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it.",
+          "from": "ViewProps"
         },
         {
           "name": "onOutsideClick",
@@ -6489,14 +6789,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -6555,6 +6858,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6602,6 +6906,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6670,6 +6975,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6732,6 +7038,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6803,6 +7110,7 @@
         "class",
         "className",
         "highlight",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6876,6 +7184,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6911,6 +7220,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -6929,7 +7239,7 @@
     {
       "name": "View",
       "source": "packages/core/src/components/layout.ts",
-      "line": 43,
+      "line": 51,
       "generic": false,
       "propsType": "ViewProps",
       "props": [
@@ -6942,7 +7252,7 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable)."
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`."
         },
         {
           "name": "children",
@@ -6969,7 +7279,8 @@
         {
           "name": "focusable",
           "type": "boolean",
-          "optional": true
+          "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`)."
         },
         {
           "name": "gap",
@@ -6980,6 +7291,18 @@
           "name": "justify",
           "type": "Style[\"justify\"]",
           "optional": true
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command)."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it."
         },
         {
           "name": "onOutsideClick",
@@ -7016,14 +7339,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -7041,7 +7367,7 @@
       "name": "VirtualList",
       "summary": "Fixed-height rows; the caller keeps `offset` and updates it from `onScroll`.",
       "source": "packages/core/src/virtual-list.ts",
-      "line": 605,
+      "line": 488,
       "generic": true,
       "propsType": "VirtualListProps<T> | VariableVirtualListProps<T> | WindowedVirtualListProps<T>",
       "props": [
@@ -7088,7 +7414,7 @@
           "name": "height",
           "type": "number",
           "optional": true,
-          "doc": "Viewport height in px. Omit it (with an `id`) to fill the parent like\n`flex: 1`: the list follows its real laid-out height, window resizes included."
+          "doc": "Viewport height in px. Omit it (with an `id`) to fill the parent like\r\n`flex: 1`: the list follows its real laid-out height, window resizes included."
         },
         {
           "name": "id",
@@ -7133,6 +7459,7 @@
         "className",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
         "onHighlight",
@@ -7151,7 +7478,7 @@
     {
       "name": "Window",
       "source": "packages/core/src/components/window.ts",
-      "line": 83,
+      "line": 92,
       "generic": false,
       "propsType": "WindowProps",
       "props": [
@@ -7171,14 +7498,14 @@
           "name": "autoFocus",
           "type": "boolean",
           "optional": true,
-          "doc": "Focus this control when it first appears (HTML `autofocus`); interactive views only (Pressable).",
+          "doc": "Focus it when it first appears (HTML `autofocus`): a Pressable, or a View, Row or Column with `focusable`.",
           "from": "ViewProps"
         },
         {
           "name": "backdrop",
-          "type": "WindowBackdrop",
+          "type": "WindowBackdrop | WindowBackdropOptions",
           "optional": true,
-          "doc": "See through the window: `transparent` shows the desktop and windows behind it,\n`blur` blurs them (Acrylic on Windows, the system blur on macOS and KDE), `mica`\nand `acrylic` are the Windows 11 materials (`blur` elsewhere). The window\nbackground defaults to transparent; give it (or any box) an alpha colour to tint.\nSet when the window opens. Where the system or renderer has no alpha (Vello/DX12 on\nWindows, X11 without a compositor, the CPU renderer on Wayland and macOS) the window\nis opaque, its background drawn without alpha. Mica tints the desktop wallpaper, not\nthe windows behind; `blur` and `acrylic` blur those. As for the system's own\nwindows, Mica and Acrylic turn solid while the window is inactive (`blur` stays), and\nall three are solid while Windows \"Transparency effects\" is off\n(`app.inspect().transparencyEffects`; `app.onEvent` gets a `transparencyEffects` event\nwhen it changes). The material is light or dark after the window background's\nlightness (the app theme), not the system theme."
+          "doc": "See through the window: `transparent` shows the desktop and windows behind it,\n`blur` blurs them (Acrylic on Windows, the system blur on macOS and KDE), `mica`\nand `acrylic` are the Windows 11 materials (`blur` elsewhere). The window\nbackground defaults to transparent; give it (or any box) an alpha colour to tint.\nWhether the window is see-through is set when it opens; between see-through backdrops\n(`transparent`, `blur`, `mica`, `acrylic`) it can change while the app runs. Where the system or renderer has no alpha (Vello/DX12 on\nWindows, X11 without a compositor, the CPU renderer on Wayland and macOS) the window\nis opaque, its background drawn without alpha. Mica tints the desktop wallpaper, not\nthe windows behind; `blur` and `acrylic` blur those. As for the system's own\nwindows, Mica and Acrylic turn solid while the window is inactive (`blur` stays), and\nall three are solid while Windows \"Transparency effects\" is off\n(`app.inspect().transparencyEffects`; `app.onEvent` gets a `transparencyEffects` event\nwhen it changes). The material is light or dark after the window background's\nlightness (the app theme), not the system theme.\n\nThe object form adds the Windows settings: `{ material: \"acrylic\", keepWhenInactive: true }`\nkeeps Acrylic translucent while inactive (a bar or dock with `activation=\"never\"` is never\nactive, so plain `acrylic` or `mica` would stay solid), and `tint` tints that acrylic\n(see `WindowBackdropOptions`)."
         },
         {
           "name": "children",
@@ -7190,7 +7517,7 @@
           "name": "chrome",
           "type": "WindowChrome",
           "optional": true,
-          "doc": "What a `frameless` window keeps of the system frame on Windows 11: `\"system\"` (default) the\nrounded corners and the 1 px border (the root's `borderColor`), `\"none\"` square corners and no\nborder, for shapes the app draws itself (a dock, a pill, an overlay). Set when the window opens."
+          "doc": "What a `frameless` window keeps of the system frame on Windows 11: `\"system\"` (default) the\nrounded corners and the 1 px border (the root's `borderColor`), `\"roundSmall\"` that border\nwith the small (4 px) corners of menus and flyouts, `\"none\"` square corners and no border,\nfor shapes the app draws itself (a dock, a pill, an overlay). A fully clear root\n`borderColor` (`\"#00000000\"`) keeps the corners without the border. The system corners also\nclip the backdrop; with `\"none\"` it fills the whole rectangle. Set when the window opens."
         },
         {
           "name": "desktopWidget",
@@ -7222,6 +7549,7 @@
           "name": "focusable",
           "type": "boolean",
           "optional": true,
+          "doc": "On a View, Row or Column: takes keyboard focus without click activation (see `Surface` `focusable`).",
           "from": "ViewProps"
         },
         {
@@ -7273,6 +7601,20 @@
           "name": "onCloseRequest",
           "type": "(event: WindowCloseRequestEvent) => void",
           "optional": true
+        },
+        {
+          "name": "onEscape",
+          "type": "() => void",
+          "optional": true,
+          "doc": "With `focusable`: Escape pressed while it has focus (it keeps focus; overlays' onEscape does not run).\r\nWithout it, an overlay's close: the topmost open node's `onEscape` runs on Escape (Modal, Combobox, Command).",
+          "from": "ViewProps"
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(key: string) => void",
+          "optional": true,
+          "doc": "With `focusable`: each named key pressed while it has focus, after Tarve handled it.",
+          "from": "ViewProps"
         },
         {
           "name": "onOutsideClick",
@@ -7357,14 +7699,17 @@
         "fileDropTarget",
         "highlight",
         "id",
+        "keepFocus",
         "key",
         "motionFrom",
+        "onBlur",
         "onDragEnter",
         "onDragLeave",
         "onDrop",
         "onFileDragEnter",
         "onFileDragLeave",
         "onFileDrop",
+        "onFocus",
         "onHighlight",
         "onPaste",
         "onPointerLeave",
@@ -7379,6 +7724,7 @@
         "Reactive",
         "WindowActivation",
         "WindowBackdrop",
+        "WindowBackdropOptions",
         "WindowChrome",
         "WindowCloseRequestEvent",
         "WindowLevel",
@@ -7438,6 +7784,13 @@
       "from": "BaseProps"
     },
     {
+      "name": "keepFocus",
+      "type": "boolean",
+      "optional": true,
+      "doc": "A press on this node, or on anything inside it that cannot take focus, leaves keyboard focus\r\nwhere it is (DOM `preventDefault()` on `mousedown`): an editor toolbar that must not take the\r\ncaret away. Without it such a press clears focus, as in the DOM; title bars keep it anyway.",
+      "from": "BaseProps"
+    },
+    {
       "name": "key",
       "type": "string | number",
       "optional": true,
@@ -7449,6 +7802,13 @@
       "optional": true,
       "doc": "Initial numeric values for a native enter transition.",
       "from": "BaseProps"
+    },
+    {
+      "name": "onBlur",
+      "type": "() => void",
+      "optional": true,
+      "doc": "It lost keyboard focus.",
+      "from": "FocusProps"
     },
     {
       "name": "onDragEnd",
@@ -7487,6 +7847,13 @@
       "from": "DropTargetProps"
     },
     {
+      "name": "onEscape",
+      "type": "() => void",
+      "optional": true,
+      "doc": "Escape pressed while it has focus; it keeps focus (call `app.blur()` to let go). Overlays' onEscape does not run.",
+      "from": "FocusProps"
+    },
+    {
       "name": "onFileDragEnter",
       "type": "(paths: string[]) => void",
       "optional": true,
@@ -7506,10 +7873,24 @@
       "from": "FileDropTargetProps"
     },
     {
+      "name": "onFocus",
+      "type": "() => void",
+      "optional": true,
+      "doc": "It took keyboard focus (a press, Tab, `app.focus`, or `autoFocus` where the component takes it).",
+      "from": "FocusProps"
+    },
+    {
       "name": "onHighlight",
       "type": "(event: { matchCount: number }) => void",
       "optional": true,
       "from": "BaseProps"
+    },
+    {
+      "name": "onKeyDown",
+      "type": "(key: string) => void",
+      "optional": true,
+      "doc": "Each named key (Enter, Escape, Tab, arrows, Backspace…) pressed while it has focus, after Tarve handled it. Typed text goes to onChange.",
+      "from": "FocusProps"
     },
     {
       "name": "onPaste",
@@ -7629,7 +8010,8 @@
     "TypographyVariant": "type TypographyVariant = \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\" | \"lead\" | \"large\" | \"small\" | \"muted\" | \"code\" | \"blockquote\";",
     "WindowActivation": "type WindowActivation = \"normal\" | \"never\" | \"whileEditing\";",
     "WindowBackdrop": "type WindowBackdrop = \"none\" | \"transparent\" | \"blur\" | \"mica\" | \"acrylic\";",
-    "WindowChrome": "type WindowChrome = \"system\" | \"none\";",
+    "WindowBackdropOptions": "interface WindowBackdropOptions {\n  material: WindowBackdrop;\n  tint?: string;\n  keepWhenInactive?: boolean;\n}",
+    "WindowChrome": "type WindowChrome = \"system\" | \"roundSmall\" | \"none\";",
     "WindowCloseRequestEvent": "interface WindowCloseRequestEvent {\n  readonly defaultPrevented: boolean;\n  preventDefault(): void;\n}",
     "WindowLevel": "type WindowLevel = \"normal\" | \"alwaysOnTop\" | \"alwaysOnBottom\";",
     "WindowPosition": "type WindowPosition = WindowPositionPreset | { x: number; y: number; physical?: boolean };",

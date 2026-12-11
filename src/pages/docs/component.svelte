@@ -3,9 +3,11 @@
   import DocsShell from "../../lib/DocsShell.svelte";
   import Playground from "../../lib/Playground.svelte";
   import PropsTable from "../../lib/PropsTable.svelte";
+  import { catalog } from "../../lib/docs/catalog";
   import type { ComponentDoc } from "../../lib/docs/types";
 
   let { doc }: { doc: ComponentDoc } = $props();
+  const categoryNumber = $derived(String(catalog.findIndex((category) => category.id === doc.category.id) + 1).padStart(2, "0"));
 </script>
 
 <DocsShell name={doc.name}>
@@ -15,6 +17,7 @@
   </nav>
 
   <header class="doc-head">
+    <a class="eyebrow doc-eyebrow" href="/docs#{doc.category.id}"><span>{categoryNumber}</span>{doc.category.title}</a>
     <h1>{doc.name}</h1>
     <p class="doc-lead">{doc.summary}</p>
     {#if doc.notes}<p class="doc-notes">{doc.notes}</p>{/if}
@@ -76,13 +79,13 @@
 
   <nav class="doc-pager" aria-label="Pagination">
     {#if doc.prev}
-      <a class="doc-pager-link" href="/docs/components/{doc.prev.name}">
-        <span>← Previous</span><strong>{doc.prev.name}</strong>
+      <a class="doc-pager-link" href="/docs/components/{doc.prev.name}" rel="prev">
+        <span>← Previous</span><strong>{doc.prev.name}</strong><em>{doc.prev.summary}</em>
       </a>
     {:else}<span></span>{/if}
     {#if doc.next}
-      <a class="doc-pager-link next" href="/docs/components/{doc.next.name}">
-        <span>Next →</span><strong>{doc.next.name}</strong>
+      <a class="doc-pager-link next" href="/docs/components/{doc.next.name}" rel="next">
+        <span>Next →</span><strong>{doc.next.name}</strong><em>{doc.next.summary}</em>
       </a>
     {/if}
   </nav>

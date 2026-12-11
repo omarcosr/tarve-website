@@ -14,6 +14,8 @@
   let canvas: HTMLCanvasElement | undefined = $state();
   let phase = $state<"idle" | "loading" | "live" | "error">("idle");
   let failure = $state("");
+  /** Measured here: from start() to the first mounted frame, module loads included. */
+  let readyMs = $state<number>();
   let generation = $state(0);
   /** What the example's title bar buttons did to its "window". */
   let windowState = $state<"open" | "minimized" | "closed">("open");
@@ -34,23 +36,34 @@
     canvas.style.top = exact ? `${-poster.top}px` : "0";
   }
 
+  // One mount at a time: two in flight both attach to the canvas and only the last is disposed.
+  let mounting = Promise.resolve();
+
   async function start() {
     const load = examples[`./docs/examples/${name}.tsx`] ?? examples[`./docs/guides/${name}.tsx`];
-    if (!canvas || !load) return;
+    const target = canvas;
+    if (!target || !load) return;
     placeCanvas();
     const run = ++generation;
+    const started = performance.now();
     phase = "loading";
-    try {
-      const [{ mountExample }, example] = await Promise.all([import("./playground/mount"), load()]);
-      if (run !== generation) return;
-      dispose?.();
-      dispose = await mountExample(canvas, example.preview, example.fullWindow, currentTheme());
-      if (run === generation) phase = "live";
-    } catch (error) {
-      console.error(error);
-      failure = error instanceof Error ? error.message : String(error);
-      phase = "error";
-    }
+    mounting = mounting.then(async () => {
+      try {
+        const [{ mountExample }, example] = await Promise.all([import("./playground/mount"), load()]);
+        if (run !== generation) return;
+        dispose?.();
+        dispose = await mountExample(target, example.preview, example.fullWindow, currentTheme());
+        if (run === generation) {
+          readyMs = Math.round(performance.now() - started);
+          phase = "live";
+        }
+      } catch (error) {
+        console.error(error);
+        failure = error instanceof Error ? error.message : String(error);
+        phase = "error";
+      }
+    });
+    await mounting;
   }
 
   function reset() {
@@ -91,15 +104,34 @@
       canvas?.removeEventListener("tarve:windowaction", onWindowAction);
       observer.disconnect();
       generation++;
-      dispose?.();
+      void mounting.then(() => dispose?.());
     };
   });
 </script>
 
 <svelte:window onresize={() => phase === "live" && placeCanvas()} />
 
-<figure class="playground" data-phase={phase}>
-  <div class="playground-stage" style:max-width={poster ? `${poster.width + 2}px` : undefined} style:height={poster ? `${poster.height + 2}px` : "320px"}>
+<figure class="playground" data-phase={phase} style:max-width={poster ? `${poster.width + 2}px` : undefined}>
+  <div class="playground-bar">
+    <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="playground-title">{name}</span>
+    <span class="playground-state" role="status">
+      <i aria-hidden="true"></i>
+      {#if phase === "live"}
+        live, in this tab{#if readyMs !== undefined}<span class="playground-ms"> · ready in {readyMs} ms</span>{/if}
+      {:else if phase === "loading"}
+        starting runtime…
+      {:else if phase === "error"}
+        runtime failed · {poster ? "png" : "no render"}
+      {:else}
+        {poster ? "native render · png" : "waiting"}
+      {/if}
+    </span>
+    {#if phase === "live"}
+      <button type="button" class="playground-reset" onclick={reset}>Reset</button>
+    {/if}
+  </div>
+  <div class="playground-stage" style:height={poster ? `${poster.height}px` : "320px"}>
     {#if poster}
       <img
         class="playground-poster only-dark"
@@ -131,20 +163,14 @@
     {/if}
   </div>
   <figcaption>
-    <span class="playground-status">
-      <i aria-hidden="true"></i>
-      {#if phase === "live"}
-        Live — this is Tarve's native runtime compiled to WebAssembly. Click, type and scroll.
-      {:else if phase === "loading"}
-        Loading the Tarve runtime…
-      {:else if phase === "error"}
-        The live runtime failed to start ({failure}). Showing a native render instead.
-      {:else}
-        Native render. The live version loads when this comes into view.
-      {/if}
-    </span>
     {#if phase === "live"}
-      <button type="button" class="playground-reset" onclick={reset}>Reset</button>
+      Tarve's native runtime compiled to WebAssembly. Click, type and scroll.
+    {:else if phase === "loading"}
+      Loading the Tarve runtime…
+    {:else if phase === "error"}
+      The live runtime failed to start ({failure}).{poster ? " Showing a native render instead." : ""}
+    {:else}
+      {poster ? "A native render." : "Nothing rendered yet."} The live version loads when this comes into view.
     {/if}
   </figcaption>
 </figure>

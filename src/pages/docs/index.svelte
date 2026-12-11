@@ -4,7 +4,7 @@
   import PropsTable from "../../lib/PropsTable.svelte";
   import { snippets } from "../../lib/content";
   import type { CatalogCategory } from "../../lib/docs/catalog";
-  import type { PropDoc } from "../../lib/docs/types";
+  import type { PreviewImage, PropDoc } from "../../lib/docs/types";
 
   let { categories, commonProps, version }: { categories: CatalogCategory[]; commonProps: PropDoc[]; version: string } = $props();
   const total = $derived(categories.reduce((count, category) => count + category.items.length, 0));
@@ -19,6 +19,24 @@ createApp(() => (
   </Window>
 ));`;
 </script>
+
+{#snippet thumb(preview: PreviewImage | undefined, label: string)}
+  {#if preview}
+    <span class="doc-card-thumb">
+      <span
+        class="doc-card-crop"
+        style:--ratio={preview.contentWidth / preview.height}
+        style:--x="{(preview.contentLeft / preview.contentWidth) * 100}%"
+        style:--w="{(preview.width / preview.contentWidth) * 100}%"
+      >
+        <img class="only-dark" src={preview.src} width={preview.width} height={preview.height} alt="" loading="lazy" decoding="async" />
+        <img class="only-light" src={preview.srcLight} width={preview.width} height={preview.height} alt="" loading="lazy" decoding="async" />
+      </span>
+    </span>
+  {:else}
+    <span class="doc-card-thumb doc-card-empty" aria-hidden="true">{label}</span>
+  {/if}
+{/snippet}
 
 <DocsShell name={undefined}>
 <article class="doc">
@@ -94,6 +112,21 @@ createApp(() => (
 
   <section class="doc-section">
     <h2 id="components">Components</h2>
+    <p class="doc-muted">{total} components in {categories.length} groups.<span data-md-skip> The thumbnails are native Tarve renders of each example.</span></p>
+    <div class="doc-cats" data-md-skip>
+      {#each categories as category, index (category.id)}
+        {@const sample = category.items.find((item) => item.preview)}
+        <a class="doc-cat" href="#{category.id}">
+          {@render thumb(sample?.preview, sample?.name ?? category.title)}
+          <span class="doc-cat-head">
+            <span class="doc-cat-n">{String(index + 1).padStart(2, "0")}</span>
+            <strong>{category.title}</strong>
+            <span class="doc-cat-count">{category.items.length}</span>
+          </span>
+          <span class="doc-cat-desc">{category.description}</span>
+        </a>
+      {/each}
+    </div>
     {#each categories as category (category.id)}
       <div class="doc-category">
         <h3 id={category.id}>{category.title}</h3>
@@ -101,19 +134,7 @@ createApp(() => (
         <div class="doc-cards" data-md="list">
           {#each category.items as item (item.name)}
             <a class="doc-card" href="/docs/components/{item.name}">
-              {#if item.preview}
-                <span class="doc-card-thumb">
-                  <span
-                    class="doc-card-crop"
-                    style:--ratio={item.preview.contentWidth / item.preview.height}
-                    style:--x="{(item.preview.contentLeft / item.preview.contentWidth) * 100}%"
-                    style:--w="{(item.preview.width / item.preview.contentWidth) * 100}%"
-                  >
-                    <img class="only-dark" src={item.preview.src} width={item.preview.width} height={item.preview.height} alt="" loading="lazy" decoding="async" />
-                    <img class="only-light" src={item.preview.srcLight} width={item.preview.width} height={item.preview.height} alt="" loading="lazy" decoding="async" />
-                  </span>
-                </span>
-              {/if}
+              {@render thumb(item.preview, item.name)}
               <strong>{item.name}</strong>
               <span>{item.summary}</span>
             </a>

@@ -5,3 +5,4 @@ dist-cf
 scripts/previews/.generated
 src/lib/playground/wasm
 src/lib/generated/agents.json
+src/lib/generated/search.json

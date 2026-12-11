@@ -4,13 +4,16 @@ import tarve from "../../../package.json";
 import type { HonoSvelteEntries } from "../hono-svelte-entries";
 import { agentFile, agentFileKey, buildAgentFiles, isPage, markdownPath, type AgentFile } from "../lib/agents";
 import { buildComponentDoc, commonProps, docsCatalog } from "../lib/docs/build";
+import { stageHeights } from "../lib/home/stages";
+import { buildSearchIndex } from "../lib/search/build";
+import type { SearchEntry } from "../lib/search/match";
 import { SITE, docsPage, guides, homePage, showcasePage } from "../lib/site";
 import { themeBootScript } from "../lib/theme";
 
 const head = [
   `<script>${themeBootScript}</script>`,
   '<meta name="theme-color" content="#f2efe6" media="(prefers-color-scheme: light)">',
-  '<meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)">',
+  '<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">',
   '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
   '<link rel="preload" href="/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>',
   '<link rel="preload" href="/fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>',
@@ -58,6 +61,17 @@ export function renderAgentFiles(): Promise<Record<string, AgentFile>> {
   return buildAgentFiles(version, (path) => renderHtml(path));
 }
 
+// The ⌘K palette's index (/search.json): rendered by `bun run docs:agents` for a build,
+// on request by the dev server.
+const generatedSearch = Object.values(
+  import.meta.glob<SearchEntry[]>("../lib/generated/search.json", { eager: true, import: "default" }),
+)[0];
+
+/** The search index, for scripts/build-agents.ts. */
+export function renderSearchIndex(): Promise<SearchEntry[]> {
+  return buildSearchIndex((path) => renderHtml(path));
+}
+
 app.use("/*", async (c, next) => {
   const path = c.req.path;
   const negotiated = isPage(path) && /\btext\/markdown\b/i.test(c.req.header("accept") ?? "");
@@ -78,10 +92,17 @@ app.use("/*", async (c, next) => {
   }
 });
 
+app.get("/search.json", async (c) => {
+  if (import.meta.env.DEV) return c.json(await buildSearchIndex((path) => renderHtml(path, c.env)));
+  if (!generatedSearch) return c.notFound();
+  c.header("cache-control", "public, max-age=3600");
+  return c.json(generatedSearch);
+});
+
 app.use("/*", shell({ title: "Tarve", lang: "en", head }));
 
 app.get(homePage.path, (c) =>
-  c.render("index", { title: homePage.title, data: { version, section: "home" }, head: meta(homePage.path, homePage.title, homePage.description) }),
+  c.render("index", { title: homePage.title, data: { version, section: "home", stages: stageHeights() }, head: meta(homePage.path, homePage.title, homePage.description) }),
 );
 
 app.get(showcasePage.path, (c) =>
