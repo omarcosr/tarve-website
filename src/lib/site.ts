@@ -27,6 +27,8 @@ export const guides: GuidePage[] = [
   { slug: "runtimes", name: "Runtimes", description: "Bun, Node.js, txiki.js/QuickJS-ng and Go: what each Tarve runtime supports." },
   { slug: "platform", name: "Platform APIs", description: "Deep links, file associations, notifications, permissions, share sheet, location and biometrics in Tarve." },
   { slug: "media", name: "Audio and video", description: "<audio> and <video> in Tarve: native decoders, streaming, events, controls, media keys and background playback." },
+  { slug: "canvas", name: "Canvas", description: "<canvas> in Tarve: HTML's bitmap model and the full Canvas 2D API, animation without renders, high-DPI bitmaps, OffscreenCanvas and ImageBitmap." },
+  { slug: "scenes", name: "3D scenes", description: "<scene> in Tarve: native 3D in a laid-out box, with cameras, lights, meshes, glTF models and animations, GPU instancing and picking." },
   { slug: "system", name: "System integration", description: "Tray icons, global hotkeys, file dialogs, desktop widgets, clipboard paste, app icon and metadata, custom title bars and icons in Tarve." },
   { slug: "motion", name: "Motion", description: "Native transitions in Tarve: interpolated in Rust, retargetable, with motionFrom, AnimatePresence and onTransitionEnd." },
   { slug: "android", name: "Android", description: "Build a Tarve app into an APK or App Bundle: what works on Android, permissions, engines and the differences from the desktop." },

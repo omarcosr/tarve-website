@@ -3,7 +3,7 @@
     {
       "name": "Accordion",
       "source": "packages/core/src/controls.ts",
-      "line": 214,
+      "line": 215,
       "generic": false,
       "propsType": "AccordionProps",
       "props": [
@@ -48,7 +48,7 @@
     {
       "name": "Alert",
       "source": "packages/core/src/form-controls.ts",
-      "line": 26,
+      "line": 27,
       "generic": false,
       "propsType": "AlertProps",
       "props": [
@@ -279,7 +279,7 @@
     {
       "name": "AspectRatio",
       "source": "packages/core/src/form-controls.ts",
-      "line": 55,
+      "line": 56,
       "generic": false,
       "propsType": "AspectRatioProps",
       "props": [
@@ -437,7 +437,7 @@
     {
       "name": "Badge",
       "source": "packages/core/src/controls.ts",
-      "line": 150,
+      "line": 151,
       "generic": false,
       "propsType": "BadgeProps",
       "props": [
@@ -561,10 +561,16 @@
     {
       "name": "Button",
       "source": "packages/core/src/components/button.ts",
-      "line": 129,
+      "line": 155,
       "generic": false,
       "propsType": "ButtonProps",
       "props": [
+        {
+          "name": "children",
+          "type": "BindableChild",
+          "optional": true,
+          "doc": "The label; a signal in it (`{count}`) is text bound to it, updated without a render."
+        },
         {
           "name": "control",
           "type": "Control",
@@ -605,7 +611,6 @@
         }
       ],
       "common": [
-        "children",
         "class",
         "className",
         "highlight",
@@ -623,6 +628,7 @@
         "style"
       ],
       "types": [
+        "BindableChild",
         "ButtonVariant",
         "GlassProp"
       ]
@@ -630,7 +636,7 @@
     {
       "name": "ButtonGroup",
       "source": "packages/core/src/form-controls.ts",
-      "line": 65,
+      "line": 66,
       "generic": false,
       "propsType": "ButtonGroupProps",
       "props": [
@@ -744,9 +750,115 @@
       ]
     },
     {
+      "name": "Camera",
+      "summary": "`<camera>`: the first in document order views the scene.",
+      "source": "packages/core/src/scene.ts",
+      "line": 75,
+      "generic": false,
+      "propsType": "CameraProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "Child",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "far",
+          "type": "number",
+          "optional": true,
+          "from": "Scene3dCamera"
+        },
+        {
+          "name": "fov",
+          "type": "number",
+          "optional": true,
+          "from": "Scene3dCamera"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "key",
+          "type": "string | number",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "lookAt",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dCamera"
+        },
+        {
+          "name": "near",
+          "type": "number",
+          "optional": true,
+          "from": "Scene3dCamera"
+        },
+        {
+          "name": "orbit",
+          "type": "boolean | Scene3dOrbit",
+          "optional": true,
+          "from": "Scene3dCamera"
+        },
+        {
+          "name": "position",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "projection",
+          "type": "\"perspective\" | \"orthographic\"",
+          "optional": true,
+          "from": "Scene3dCamera"
+        },
+        {
+          "name": "rotation",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "scale",
+          "type": "number | Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "spin",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "transition",
+          "type": "Scene3dTransition",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "optional": true,
+          "from": "Scene3dTransform"
+        }
+      ],
+      "common": [],
+      "types": [
+        "Scene3dOrbit",
+        "Scene3dTransition",
+        "Vec3"
+      ]
+    },
+    {
       "name": "Card",
       "source": "packages/core/src/controls.ts",
-      "line": 138,
+      "line": 139,
       "generic": false,
       "propsType": "CardProps",
       "props": [
@@ -1224,7 +1336,7 @@
     {
       "name": "Column",
       "source": "packages/core/src/components/layout.ts",
-      "line": 59,
+      "line": 71,
       "generic": false,
       "propsType": "ViewProps",
       "props": [
@@ -2193,7 +2305,7 @@
       "name": "Direction",
       "summary": "Layout direction helper. RTL reverses visual horizontal flow while preserving logical/focus order. Text bidi is not changed.",
       "source": "packages/core/src/form-controls.ts",
-      "line": 495,
+      "line": 502,
       "generic": false,
       "propsType": "DirectionProps",
       "props": [
@@ -2437,7 +2549,7 @@
     {
       "name": "Empty",
       "source": "packages/core/src/form-controls.ts",
-      "line": 76,
+      "line": 77,
       "generic": false,
       "propsType": "EmptyProps",
       "props": [
@@ -2485,7 +2597,7 @@
     {
       "name": "Field",
       "source": "packages/core/src/form-controls.ts",
-      "line": 125,
+      "line": 132,
       "generic": false,
       "propsType": "FieldProps",
       "props": [
@@ -2829,6 +2941,75 @@
       ]
     },
     {
+      "name": "Group",
+      "summary": "`<group>`: moves, turns and scales the entities inside it together.",
+      "source": "packages/core/src/scene.ts",
+      "line": 73,
+      "generic": false,
+      "propsType": "GroupProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "Child",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "key",
+          "type": "string | number",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "position",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "rotation",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "scale",
+          "type": "number | Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "spin",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "transition",
+          "type": "Scene3dTransition",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "optional": true,
+          "from": "Scene3dTransform"
+        }
+      ],
+      "common": [],
+      "types": [
+        "Scene3dTransition",
+        "Vec3"
+      ]
+    },
+    {
       "name": "HoverCard",
       "source": "packages/core/src/extra-controls.ts",
       "line": 1124,
@@ -2946,9 +3127,9 @@
     },
     {
       "name": "Image",
-      "summary": "Displays a raster image (PNG, JPEG, WebP, ICO), an SVG, an HTTP(S) URL or in-memory bytes.\n\nOn Windows, `src` may also name an executable, library or shortcut (`.exe`, `.dll`, `.lnk`):\nthe image is the file's shell icon as Explorer draws it (a shortcut shows its target's icon),\n256 px when the file carries a jumbo icon, else 48 or 32 px. Other platforms decode those paths\nas ordinary images, so they fail and fire `onError` (or show `fallbackSrc`).",
+      "summary": "Displays a raster image (PNG, JPEG, WebP, ICO), an SVG, an HTTP(S) URL or in-memory bytes.\r\n\r\nOn Windows, `src` may also name an executable, library or shortcut (`.exe`, `.dll`, `.lnk`):\r\nthe image is the file's shell icon as Explorer draws it (a shortcut shows its target's icon),\r\n256 px when the file carries a jumbo icon, else 48 or 32 px. Other platforms decode those paths\r\nas ordinary images, so they fail and fire `onError` (or show `fallbackSrc`).",
       "source": "packages/core/src/components/image.ts",
-      "line": 305,
+      "line": 321,
       "generic": false,
       "propsType": "ImageProps",
       "props": [
@@ -2956,7 +3137,7 @@
           "name": "src",
           "type": "ImageSource",
           "optional": false,
-          "doc": "Local path, `http(s)://` URL, data URL, encoded bytes, or raw RGBA8 pixels.\nA URL is fetched and decoded natively, off the UI thread, the first time the\nimage is on screen (like `loading=\"lazy\"`); until then it shows its placeholder."
+          "doc": "Local path, `http(s)://` URL, data URL, encoded bytes, or raw RGBA8 pixels.\r\nA URL is fetched and decoded natively, off the UI thread, the first time the\r\nimage is on screen (like `loading=\"lazy\"`); until then it shows its placeholder."
         },
         {
           "name": "fallbackSrc",
@@ -3104,7 +3285,7 @@
     {
       "name": "InputGroup",
       "source": "packages/core/src/form-controls.ts",
-      "line": 165,
+      "line": 172,
       "generic": false,
       "propsType": "InputGroupProps",
       "props": [
@@ -3147,7 +3328,7 @@
     {
       "name": "InputOTP",
       "source": "packages/core/src/form-controls.ts",
-      "line": 196,
+      "line": 203,
       "generic": false,
       "propsType": "InputOTPProps",
       "props": [
@@ -3212,9 +3393,122 @@
       "types": []
     },
     {
+      "name": "Instances",
+      "summary": "`<instances>`: many copies of one shape in one draw.",
+      "source": "packages/core/src/scene.ts",
+      "line": 83,
+      "generic": false,
+      "propsType": "InstancesProps",
+      "props": [
+        {
+          "name": "geometry",
+          "type": "Scene3dGeometry",
+          "optional": false
+        },
+        {
+          "name": "instances",
+          "type": "readonly number[] | Float32Array | Float64Array",
+          "optional": false,
+          "doc": "7 numbers per copy: `x, y, z, rx, ry, rz, uniformScale`. Drawn GPU-instanced."
+        },
+        {
+          "name": "children",
+          "type": "Child",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "key",
+          "type": "string | number",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "material",
+          "type": "Scene3dMaterial",
+          "optional": true
+        },
+        {
+          "name": "onClick",
+          "type": "(event: ScenePointerEvent) => void",
+          "optional": true,
+          "from": "PickableProps"
+        },
+        {
+          "name": "onError",
+          "type": "(event: ModelErrorEvent) => void",
+          "optional": true,
+          "doc": "`material.texture` cannot load (no such file, not an image): the copies draw without it."
+        },
+        {
+          "name": "onPointerEnter",
+          "type": "(event: ScenePointerEvent) => void",
+          "optional": true,
+          "from": "PickableProps"
+        },
+        {
+          "name": "onPointerLeave",
+          "type": "(event: ScenePointerEvent) => void",
+          "optional": true,
+          "from": "PickableProps"
+        },
+        {
+          "name": "position",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "rotation",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "scale",
+          "type": "number | Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "spin",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "transition",
+          "type": "Scene3dTransition",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "optional": true,
+          "from": "Scene3dTransform"
+        }
+      ],
+      "common": [],
+      "types": [
+        "ModelErrorEvent",
+        "Scene3dGeometry",
+        "Scene3dMaterial",
+        "Scene3dTransition",
+        "ScenePointerEvent",
+        "Vec3"
+      ]
+    },
+    {
       "name": "Item",
       "source": "packages/core/src/form-controls.ts",
-      "line": 251,
+      "line": 258,
       "generic": false,
       "propsType": "ItemProps",
       "props": [
@@ -3277,7 +3571,7 @@
     {
       "name": "Kbd",
       "source": "packages/core/src/form-controls.ts",
-      "line": 273,
+      "line": 280,
       "generic": false,
       "propsType": "KbdProps",
       "props": [],
@@ -3304,10 +3598,16 @@
     {
       "name": "Label",
       "source": "packages/core/src/form-controls.ts",
-      "line": 98,
+      "line": 101,
       "generic": false,
       "propsType": "LabelProps",
       "props": [
+        {
+          "name": "children",
+          "type": "BindableChild",
+          "optional": true,
+          "doc": "The label's text; a signal in it (`Name {n}`) is text bound to it, and so is the label's accessible name."
+        },
         {
           "name": "disabled",
           "type": "boolean",
@@ -3325,7 +3625,6 @@
         }
       ],
       "common": [
-        "children",
         "class",
         "className",
         "highlight",
@@ -3342,7 +3641,114 @@
         "rovingGroup",
         "style"
       ],
-      "types": []
+      "types": [
+        "BindableChild"
+      ]
+    },
+    {
+      "name": "Light",
+      "summary": "`<light>`.",
+      "source": "packages/core/src/scene.ts",
+      "line": 77,
+      "generic": false,
+      "propsType": "LightProps",
+      "props": [
+        {
+          "name": "type",
+          "type": "\"directional\" | \"point\" | \"spot\"",
+          "optional": false,
+          "from": "Scene3dLight"
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "optional": true,
+          "from": "Scene3dLight"
+        },
+        {
+          "name": "children",
+          "type": "Child",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "from": "Scene3dLight"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "optional": true,
+          "from": "Scene3dLight"
+        },
+        {
+          "name": "key",
+          "type": "string | number",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "position",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "range",
+          "type": "number",
+          "optional": true,
+          "from": "Scene3dLight"
+        },
+        {
+          "name": "rotation",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "scale",
+          "type": "number | Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "shadows",
+          "type": "boolean",
+          "optional": true,
+          "from": "Scene3dLight"
+        },
+        {
+          "name": "spin",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "transition",
+          "type": "Scene3dTransition",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "optional": true,
+          "from": "Scene3dTransform"
+        }
+      ],
+      "common": [],
+      "types": [
+        "Scene3dTransition",
+        "Vec3"
+      ]
     },
     {
       "name": "Line",
@@ -3382,7 +3788,7 @@
       "name": "Link",
       "summary": "Native hyperlink primitive. Opens `href` through the platform's registered URI handler.",
       "source": "packages/core/src/components/link.ts",
-      "line": 31,
+      "line": 46,
       "generic": false,
       "propsType": "LinkProps",
       "props": [
@@ -3406,8 +3812,9 @@
         },
         {
           "name": "children",
-          "type": "Child",
-          "optional": true
+          "type": "BindableChild",
+          "optional": true,
+          "doc": "The link's text; a signal in it (`{count}`) is text bound to it, updated without a render."
         },
         {
           "name": "disabled",
@@ -3585,7 +3992,9 @@
         "onTransitionEnd",
         "rovingGroup"
       ],
-      "types": []
+      "types": [
+        "BindableChild"
+      ]
     },
     {
       "name": "List",
@@ -3909,6 +4318,113 @@
       ]
     },
     {
+      "name": "Mesh",
+      "summary": "`<mesh>`: a built-in shape.",
+      "source": "packages/core/src/scene.ts",
+      "line": 79,
+      "generic": false,
+      "propsType": "MeshProps",
+      "props": [
+        {
+          "name": "geometry",
+          "type": "Scene3dGeometry",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "type": "Child",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "key",
+          "type": "string | number",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "material",
+          "type": "Scene3dMaterial",
+          "optional": true
+        },
+        {
+          "name": "onClick",
+          "type": "(event: ScenePointerEvent) => void",
+          "optional": true,
+          "from": "PickableProps"
+        },
+        {
+          "name": "onError",
+          "type": "(event: ModelErrorEvent) => void",
+          "optional": true,
+          "doc": "`material.texture` cannot load (no such file, not an image): the mesh draws without it."
+        },
+        {
+          "name": "onPointerEnter",
+          "type": "(event: ScenePointerEvent) => void",
+          "optional": true,
+          "from": "PickableProps"
+        },
+        {
+          "name": "onPointerLeave",
+          "type": "(event: ScenePointerEvent) => void",
+          "optional": true,
+          "from": "PickableProps"
+        },
+        {
+          "name": "position",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "rotation",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "scale",
+          "type": "number | Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "spin",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "transition",
+          "type": "Scene3dTransition",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "optional": true,
+          "from": "Scene3dTransform"
+        }
+      ],
+      "common": [],
+      "types": [
+        "ModelErrorEvent",
+        "Scene3dGeometry",
+        "Scene3dMaterial",
+        "Scene3dTransition",
+        "ScenePointerEvent",
+        "Vec3"
+      ]
+    },
+    {
       "name": "Message",
       "source": "packages/core/src/chat-controls.ts",
       "line": 108,
@@ -4108,9 +4624,121 @@
       "types": []
     },
     {
+      "name": "Model",
+      "summary": "`<model>`: a glTF file, with its animations.",
+      "source": "packages/core/src/scene.ts",
+      "line": 81,
+      "generic": false,
+      "propsType": "ModelProps",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "optional": false,
+          "doc": "A `.glb`/`.gltf` file; a relative path resolves against the app, as an image's does."
+        },
+        {
+          "name": "animation",
+          "type": "Scene3dAnimation",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "Child",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "key",
+          "type": "string | number",
+          "optional": true,
+          "from": "EntityProps"
+        },
+        {
+          "name": "onClick",
+          "type": "(event: ScenePointerEvent) => void",
+          "optional": true,
+          "from": "PickableProps"
+        },
+        {
+          "name": "onError",
+          "type": "(event: ModelErrorEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onLoad",
+          "type": "(event: ModelLoadEvent) => void",
+          "optional": true
+        },
+        {
+          "name": "onPointerEnter",
+          "type": "(event: ScenePointerEvent) => void",
+          "optional": true,
+          "from": "PickableProps"
+        },
+        {
+          "name": "onPointerLeave",
+          "type": "(event: ScenePointerEvent) => void",
+          "optional": true,
+          "from": "PickableProps"
+        },
+        {
+          "name": "position",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "rotation",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "scale",
+          "type": "number | Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "spin",
+          "type": "Vec3",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "transition",
+          "type": "Scene3dTransition",
+          "optional": true,
+          "from": "Scene3dTransform"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "optional": true,
+          "from": "Scene3dTransform"
+        }
+      ],
+      "common": [],
+      "types": [
+        "ModelErrorEvent",
+        "ModelLoadEvent",
+        "Scene3dAnimation",
+        "Scene3dTransition",
+        "ScenePointerEvent",
+        "Vec3"
+      ]
+    },
+    {
       "name": "NativeSelect",
       "source": "packages/core/src/form-controls.ts",
-      "line": 289,
+      "line": 296,
       "generic": false,
       "propsType": "NativeSelectProps",
       "props": [
@@ -4588,7 +5216,7 @@
     {
       "name": "Portal",
       "source": "packages/core/src/components/layout.ts",
-      "line": 70,
+      "line": 82,
       "generic": false,
       "propsType": "PortalProps",
       "props": [
@@ -4927,7 +5555,7 @@
     {
       "name": "Progress",
       "source": "packages/core/src/controls.ts",
-      "line": 171,
+      "line": 172,
       "generic": false,
       "propsType": "ProgressProps",
       "props": [
@@ -5189,7 +5817,7 @@
     {
       "name": "Row",
       "source": "packages/core/src/components/layout.ts",
-      "line": 55,
+      "line": 67,
       "generic": false,
       "propsType": "ViewProps",
       "props": [
@@ -5311,6 +5939,82 @@
       "types": [
         "BindableChild",
         "Reactive"
+      ]
+    },
+    {
+      "name": "Scene",
+      "summary": "`<scene>` as a component.",
+      "source": "packages/core/src/scene.ts",
+      "line": 71,
+      "generic": false,
+      "propsType": "SceneProps",
+      "props": [
+        {
+          "name": "ambient",
+          "type": "{ color?: string; intensity?: number }",
+          "optional": true,
+          "from": "Scene3dSettings"
+        },
+        {
+          "name": "background",
+          "type": "string",
+          "optional": true,
+          "doc": "Clear colour; transparent by default.",
+          "from": "Scene3dSettings"
+        },
+        {
+          "name": "bloom",
+          "type": "boolean",
+          "optional": true,
+          "from": "Scene3dSettings"
+        },
+        {
+          "name": "msaa",
+          "type": "1 | 4",
+          "optional": true,
+          "doc": "Default 4.",
+          "from": "Scene3dSettings"
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "doc": "A press on the scene box that no orbit drag took."
+        },
+        {
+          "name": "onError",
+          "type": "(event: ModelErrorEvent) => void",
+          "optional": true,
+          "doc": "The scene cannot render (no 3D support in this build, no GPU, a failure of the 3D renderer): it shows nothing until the app changes its scene settings or its entities, when it tries again (as an `<img>` given a new `src`); a change of its box's style or layout alone does not."
+        },
+        {
+          "name": "tonemapping",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Default true.",
+          "from": "Scene3dSettings"
+        }
+      ],
+      "common": [
+        "children",
+        "class",
+        "className",
+        "highlight",
+        "id",
+        "keepFocus",
+        "key",
+        "motionFrom",
+        "onHighlight",
+        "onPaste",
+        "onPointerLeave",
+        "onPointerMove",
+        "onSize",
+        "onTransitionEnd",
+        "rovingGroup",
+        "style"
+      ],
+      "types": [
+        "ModelErrorEvent"
       ]
     },
     {
@@ -5744,7 +6448,7 @@
     {
       "name": "Separator",
       "source": "packages/core/src/controls.ts",
-      "line": 165,
+      "line": 166,
       "generic": false,
       "propsType": "SeparatorProps",
       "props": [
@@ -5987,7 +6691,7 @@
     {
       "name": "Slider",
       "source": "packages/core/src/controls.ts",
-      "line": 118,
+      "line": 119,
       "generic": false,
       "propsType": "SliderProps",
       "props": [
@@ -6421,7 +7125,7 @@
     {
       "name": "Tabs",
       "source": "packages/core/src/controls.ts",
-      "line": 191,
+      "line": 192,
       "generic": false,
       "propsType": "TabsProps",
       "props": [
@@ -6926,7 +7630,7 @@
     {
       "name": "Toggle",
       "source": "packages/core/src/form-controls.ts",
-      "line": 319,
+      "line": 326,
       "generic": false,
       "propsType": "ToggleProps",
       "props": [
@@ -6995,7 +7699,7 @@
     {
       "name": "ToggleGroup",
       "source": "packages/core/src/form-controls.ts",
-      "line": 366,
+      "line": 373,
       "generic": false,
       "propsType": "ToggleGroupProps",
       "props": [
@@ -7203,7 +7907,7 @@
     {
       "name": "Typography",
       "source": "packages/core/src/form-controls.ts",
-      "line": 466,
+      "line": 473,
       "generic": false,
       "propsType": "TypographyProps",
       "props": [
@@ -7239,7 +7943,7 @@
     {
       "name": "View",
       "source": "packages/core/src/components/layout.ts",
-      "line": 51,
+      "line": 63,
       "generic": false,
       "propsType": "ViewProps",
       "props": [
@@ -7948,7 +8652,7 @@
     "BreadcrumbItem": "interface BreadcrumbItem {\n  label: string;\n  disabled?: boolean;\n  onClick?: () => void;\n}",
     "BubbleSide": "type BubbleSide = \"incoming\" | \"outgoing\";",
     "BubbleVariant": "type BubbleVariant = \"default\" | \"secondary\" | \"destructive\";",
-    "ButtonProps": "interface ButtonProps extends BaseProps {\n  variant?: ButtonVariant;\n  size?: \"sm\" | \"default\" | \"lg\";\n  disabled?: boolean;\n  control?: Control;\n  onClick?: () => void;\n  onHover?: (hovered: boolean) => void;\n  /**\n   * Liquid Glass capsule: `true`, a variant or options. `destructive` tints it red,\n   * `ghost` is clear glass without a shadow, `glass={{ tint }}` makes a prominent coloured one.\n   */\n  glass?: GlassProp;\n}",
+    "ButtonProps": "interface ButtonProps extends Omit<BaseProps, \"children\"> {\n  /** The label; a signal in it (`{count}`) is text bound to it, updated without a render. */\n  children?: BindableChild;\n  variant?: ButtonVariant;\n  size?: \"sm\" | \"default\" | \"lg\";\n  disabled?: boolean;\n  control?: Control;\n  onClick?: () => void;\n  onHover?: (hovered: boolean) => void;\n  /**\n   * Liquid Glass capsule: `true`, a variant or options. `destructive` tints it red,\n   * `ghost` is clear glass without a shadow, `glass={{ tint }}` makes a prominent coloured one.\n   */\n  glass?: GlassProp;\n}",
     "ButtonVariant": "type ButtonVariant = \"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\";",
     "CalendarWeekStartsOn": "type CalendarWeekStartsOn = 0 | 1 | 2 | 3 | 4 | 5 | 6;",
     "CarouselItem": "interface CarouselItem {\n  value: string;\n  content: Child;\n  label?: string;\n}",
@@ -7976,6 +8680,8 @@
     "MenuBarItem": "type MenuBarItem =\n  | { type: \"separator\" }\n  | { type?: \"item\"; id?: string; label: string; accelerator?: string; checked?: boolean; disabled?: boolean; onSelect?: () => void; items?: MenuBarItem[] };",
     "MenubarItem": "interface MenubarItem {\n  value: string;\n  label: string;\n  disabled?: boolean;\n  checked?: boolean;\n  shortcut?: string;\n  onSelect?: () => void;\n}",
     "MenubarMenu": "interface MenubarMenu {\n  value: string;\n  label: string;\n  disabled?: boolean;\n  items: MenubarItem[];\n}",
+    "ModelErrorEvent": "interface ModelErrorEvent { message: string }",
+    "ModelLoadEvent": "interface ModelLoadEvent {\n  /** The file's animation clip names, in order (what `animation.clip` names or indexes). */\n  clips: string[];\n}",
     "MotionProperty": "type MotionProperty = NumericMotionProperty | \"background\" | \"foreground\" | \"borderColor\" | \"boxShadow\" | \"textShadow\" | \"transform\" | \"glass\";",
     "MotionTransition": "interface MotionTransition {\n  /** Duration in milliseconds. Defaults to 200 when omitted. */\n  duration?: number;\n  /** Delay in milliseconds. Defaults to 0. */\n  delay?: number;\n  easing?: MotionEasing;\n}",
     "MotionTransitions": "type MotionTransitions = Partial<Record<MotionProperty | \"all\", MotionTransition>>;",
@@ -7986,8 +8692,15 @@
     "PopupSide": "type PopupSide = \"top\" | \"right\" | \"bottom\" | \"left\";",
     "QuestionnaireAnswer": "type QuestionnaireAnswer = string | string[];",
     "QuestionnaireQuestion": "interface QuestionnaireQuestion {\n  id: string;\n  title: string;\n  description?: string;\n  type: \"text\" | \"single\" | \"multiple\";\n  options?: readonly RadioOption[];\n  required?: boolean;\n  placeholder?: string;\n}",
-    "RadioOption": "interface RadioOption { value: string; label: string; disabled?: boolean }",
+    "RadioOption": "interface RadioOption { value: string; label: string; disabled?: boolean; /** The radio's node id. */ id?: string }",
     "Reactive": "type Reactive<S> = { [K in keyof S]: S[K] | Signal<Exclude<S[K], undefined>> };",
+    "Scene3dAnimation": "interface Scene3dAnimation {\n  /** A clip name or index. */\n  clip?: string | number;\n  /** Default true. */\n  loop?: boolean;\n  /** Default 1. */\n  speed?: number;\n  /** Default true. */\n  playing?: boolean;\n}",
+    "Scene3dEasing": "type Scene3dEasing = \"linear\" | \"ease\" | \"ease-in\" | \"ease-out\" | \"ease-in-out\";",
+    "Scene3dGeometry": "type Scene3dGeometry =\n  | { type: \"box\"; size?: Vec3 }\n  | { type: \"sphere\"; radius?: number; segments?: number }\n  | { type: \"plane\"; size?: readonly [number, number] }\n  | { type: \"cylinder\"; radius?: number; height?: number }\n  | { type: \"torus\"; radius?: number; tube?: number }\n  | { type: \"capsule\"; radius?: number; length?: number };",
+    "Scene3dMaterial": "interface Scene3dMaterial {\n  color?: string; metallic?: number; roughness?: number;\n  emissive?: string; emissiveIntensity?: number;\n  opacity?: number; unlit?: boolean;\n  /** An image file path. */\n  texture?: string;\n}",
+    "Scene3dOrbit": "interface Scene3dOrbit { target?: Vec3; minDistance?: number; maxDistance?: number; autoRotate?: number }",
+    "Scene3dTransition": "interface Scene3dTransition { duration: number; easing?: Scene3dEasing }",
+    "ScenePointerEvent": "interface ScenePointerEvent {\n  id: string;\n  /** `<instances>`: the copy hit (its offset in `instances` divided by 7). */\n  index?: number;\n}",
     "ScrollInfo": "interface ScrollInfo { source: ScrollSource }",
     "ScrollOrientation": "type ScrollOrientation = \"vertical\" | \"horizontal\" | \"both\";",
     "ScrollPosition": "interface ScrollPosition { x: number; y: number; maxX: number; maxY: number; source: ScrollSource }",
@@ -8008,6 +8721,7 @@
     "Transform": "interface Transform {\n  x?: number; y?: number; xPercent?: number; yPercent?: number; scale?: number; scaleX?: number; scaleY?: number;\n  rotate?: number; skewX?: number; skewY?: number; originX?: number; originY?: number;\n}",
     "TreeNode": "interface TreeNode<T = unknown> {\n  id: string;\n  label: string;\n  children?: readonly TreeNode<T>[];\n  disabled?: boolean;\n  icon?: IconName;\n  data?: T;\n}",
     "TypographyVariant": "type TypographyVariant = \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\" | \"lead\" | \"large\" | \"small\" | \"muted\" | \"code\" | \"blockquote\";",
+    "Vec3": "type Vec3 = readonly [number, number, number];",
     "WindowActivation": "type WindowActivation = \"normal\" | \"never\" | \"whileEditing\";",
     "WindowBackdrop": "type WindowBackdrop = \"none\" | \"transparent\" | \"blur\" | \"mica\" | \"acrylic\";",
     "WindowBackdropOptions": "interface WindowBackdropOptions {\n  material: WindowBackdrop;\n  tint?: string;\n  keepWhenInactive?: boolean;\n}",

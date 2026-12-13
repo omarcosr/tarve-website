@@ -3,6 +3,7 @@
   import DocsShell from "../../lib/DocsShell.svelte";
   import PropsTable from "../../lib/PropsTable.svelte";
   import { snippets } from "../../lib/content";
+  import htmlForm from "../../lib/docs/guides/HtmlForm.tsx?raw";
   import type { CatalogCategory } from "../../lib/docs/catalog";
   import type { PreviewImage, PropDoc } from "../../lib/docs/types";
 
@@ -106,6 +107,35 @@ createApp(() => (
       <p>
         Style anything with the <code>style</code> prop or with <a href="/docs/tailwind">Tailwind classes</a>:
         <code>class="flex gap-2 p-4 hover:bg-muted"</code> compiles to the same native style, with no CSS involved.
+      </p>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <h2 id="forms">Forms and labels</h2>
+    <div class="doc-prose">
+      <p>
+        HTML's form elements compile to native controls: <code>&lt;form onSubmit></code> receives the named values on Enter or a
+        submit button, once the <code>required</code> fields are filled. Form controls are phrasing content, as in HTML: an
+        <code>&lt;input></code> inside a <code>&lt;label></code> or a <code>&lt;p></code> lies in the text's line, and so does a
+        control inside a <a href="/docs/components/Label">Label</a>.
+      </p>
+    </div>
+    <CodeBlock code={htmlForm.replace(/\r\n/g, "\n").replace(/^(\S.*>);$/gm, "$1").trimEnd()} file="settings.tsx" />
+    <div class="doc-prose">
+      <p>
+        A <code>&lt;label htmlFor></code> labels the control with that id; without <code>htmlFor</code> it labels the first
+        <code>&lt;button></code>, <code>&lt;input></code>, <code>&lt;meter></code>, <code>&lt;progress></code>,
+        <code>&lt;select></code> or <code>&lt;textarea></code> inside it. Activating the label does what a click on the control
+        does: a checkbox toggles, a radio is chosen, a button clicks, a colour input opens its palette and a file input its
+        dialog, while a text field, range or date input takes focus. A click on the control itself is the control's alone, so it
+        toggles once, and a label for a disabled control does nothing. A label inside a paragraph works the same.
+      </p>
+      <p>
+        A signal in a label's text (<code>&#123;unread&#125;</code> above) is text bound to it: the label, and the accessible
+        name of the control it labels, follow the signal without a render. So does a signal in a legend, a caption, a summary or
+        a table cell. Text directly in a <code>&lt;table></code>, row group or row renders before the table, where the HTML parser
+        moves it.
       </p>
     </div>
   </section>

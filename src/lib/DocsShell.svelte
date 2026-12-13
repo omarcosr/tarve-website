@@ -35,10 +35,13 @@
       title: "Building UI",
       links: [
         section("Common props", "common-props"),
+        section("Forms and labels", "forms"),
         guide("Tailwind classes", "Tailwind"),
         guide("Motion", "Motion"),
         guide("Visual effects", "Effects"),
         guide("Audio and video", "Media"),
+        guide("Canvas", "Canvas"),
+        guide("3D scenes", "Scenes"),
         guide("Navigation", "Router"),
       ],
     },
