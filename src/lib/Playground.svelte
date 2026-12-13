@@ -4,7 +4,8 @@
   import type { PreviewImage } from "./docs/types";
   import { currentTheme, onThemeChange } from "./theme";
 
-  let { name, poster }: { name: string; poster?: PreviewImage } = $props();
+  /** `nativeOnly`: the WebAssembly runtime cannot run the example (3D), so only the native render shows. */
+  let { name, poster, nativeOnly = false, credit }: { name: string; poster?: PreviewImage; nativeOnly?: boolean; credit?: string } = $props();
 
   type ExampleModule = { preview: () => VNode; fullWindow: boolean };
   const examples = import.meta.env.SSR
@@ -84,6 +85,7 @@
   }
 
   onMount(() => {
+    if (nativeOnly) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -117,7 +119,9 @@
     <span class="playground-title">{name}</span>
     <span class="playground-state" role="status">
       <i aria-hidden="true"></i>
-      {#if phase === "live"}
+      {#if nativeOnly}
+        native only · {poster ? "png" : "no render"}
+      {:else if phase === "live"}
         live, in this tab{#if readyMs !== undefined}<span class="playground-ms"> · ready in {readyMs} ms</span>{/if}
       {:else if phase === "loading"}
         starting runtime…
@@ -152,7 +156,11 @@
         alt="{name} rendered by Tarve"
       />
     {/if}
-    <canvas bind:this={canvas} class="playground-canvas" tabindex="0" aria-label="Interactive {name} example"></canvas>
+    {#if nativeOnly}
+      {#if !poster}<div class="playground-window-state"><span>Runs in the native runtime only.</span></div>{/if}
+    {:else}
+      <canvas bind:this={canvas} class="playground-canvas" tabindex="0" aria-label="Interactive {name} example"></canvas>
+    {/if}
     {#if windowState !== "open"}
       <div class="playground-window-state">
         <span>{windowState === "closed" ? "The window was closed." : "The window was minimized."}</span>
@@ -163,7 +171,9 @@
     {/if}
   </div>
   <figcaption>
-    {#if phase === "live"}
+    {#if nativeOnly}
+      {poster ? "A still from Tarve's native runtime." : "No render yet."} 3D needs the native runtime: the live examples on this site run Tarve in WebAssembly, which has no 3D.{#if credit}<span class="playground-credit">{credit}</span>{/if}
+    {:else if phase === "live"}
       Tarve's native runtime compiled to WebAssembly. Click, type and scroll.
     {:else if phase === "loading"}
       Loading the Tarve runtime…

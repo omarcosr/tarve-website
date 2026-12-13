@@ -2,16 +2,21 @@
 // playground runs (same fonts, same layout, same paint), and saves a 2x PNG per component to
 // public/previews, in the dark (<Name>.png) and light (<Name>.light.png) theme, cropped alike.
 // The poster and the first live frame are therefore the same picture in either theme.
+// Components of a `nativeOnly` catalog category (3D) are rendered by the native runtime instead
+// (native.tsx, at the screen's scale), since the WebAssembly build draws no 3D.
 //   bun run docs:previews            all components
 //   bun run docs:previews Button     only the named components
-// Needs the wasm build: bun run build:wasm
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+// Needs the wasm build (bun run build:wasm) and, for native-only components, the native library
+// (bun run build:native in the core checkout, or TARVE_NATIVE).
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, extname, resolve } from "node:path";
-import { Column, Window, createApp, darkTheme, lightTheme, type NativeBridge, type ThemeDefinition, type VNode } from "@tarve/core";
+import { createApp, darkTheme, lightTheme, type NativeBridge, type ThemeDefinition, type VNode } from "@tarve/core";
 import type { NativeCommand, NativeEvent, NativeImageSource, SceneDocument } from "../../../packages/protocol/src/index";
+import { catalog } from "../../src/lib/docs/catalog";
 import { toPreviewModule } from "../../src/lib/playground/example-transform";
 import { WebTree, initSync, registerFont } from "../../src/lib/playground/wasm/tarve_web.js";
-import { cropRgba, encodePng } from "./png";
+import { cropRgba, decodePng, encodePng } from "./png";
+import { PAD, WINDOW, exampleView } from "./view";
 
 const here = import.meta.dir;
 const website = resolve(here, "../..");
@@ -21,12 +26,10 @@ const generatedDir = resolve(here, ".generated");
 const outDir = resolve(publicDir, "previews");
 const manifestPath = resolve(website, "src/lib/generated/previews.json");
 const wasmPath = resolve(website, "src/lib/playground/wasm/tarve_web_bg.wasm");
+/** Where the native renders' entry sits, so the examples' relative model paths resolve here. */
+const nativeDir = resolve(generatedDir, "native");
+const nativeOnly = new Set(catalog.filter((category) => category.nativeOnly).flatMap((category) => category.items.map((item) => item.name)));
 
-// Same width as the inside of the playground stage in the docs column (.doc max-width minus the
-// stage border) and the same padding as the live playground
-// (mount.tsx), so the poster and the first live frame line up pixel for pixel.
-const WINDOW: [number, number] = [858, 720];
-const PAD = 40;
 const MIN: [number, number] = [480, 220];
 const SCALE = 2;
 
@@ -150,25 +153,14 @@ function writeAssets(): void {
 }
 
 
-type Frame = { rgba: Uint8Array; width: number; height: number };
+/** `scale`: device pixels per CSS pixel. */
+type Frame = { rgba: Uint8Array; width: number; height: number; scale: number };
 
 /** Renders one example in `theme`, exactly as mount.tsx does in the browser. */
 async function render(preview: () => VNode, fullWindow: boolean, theme: ThemeDefinition, title: string): Promise<Frame> {
   const bridge = new HeadlessBridge(fullWindow ? undefined : WINDOW);
   const errors: string[] = [];
-  const view = fullWindow
-    ? () => {
-        const root = preview();
-        return root.type === Window ? { ...root, props: { ...root.props, theme } } : root;
-      }
-    : () => (
-        <Window title={title} theme={theme}>
-          <Column flex={1} align="center" justify="center" padding={PAD}>
-            {preview()}
-          </Column>
-        </Window>
-      );
-  const app = createApp(view, { bridge, renderer: "cpu", onError: (event) => errors.push(event.error.message) });
+  const app = createApp(exampleView(preview, fullWindow, theme, title), { bridge, renderer: "cpu", onError: (event) => errors.push(event.error.message) });
   try {
     await app.ready;
     for (let pass = 0; pass < 6; pass++) {
@@ -176,10 +168,21 @@ async function render(preview: () => VNode, fullWindow: boolean, theme: ThemeDef
       bridge.frame();
     }
     if (errors.length) throw new Error(errors.join("; "));
-    return bridge.pixels();
+    return { ...bridge.pixels(), scale: SCALE };
   } finally {
     app.close();
   }
+}
+
+/** Renders one example with the native runtime, in its own process (native.tsx). */
+function renderNative(file: string, theme: "dark" | "light"): Frame {
+  const out = resolve(generatedDir, `${basename(file, ".tsx")}.${theme}.native.png`);
+  const entry = resolve(nativeDir, "render.ts");
+  writeFileSync(entry, `import ${JSON.stringify(resolve(here, "native.tsx"))};\n`);
+  const run = Bun.spawnSync(["bun", entry, file, theme, out], { cwd: here, stdout: "pipe", stderr: "pipe" });
+  if (run.exitCode !== 0) throw new Error(`native render failed:\n${run.stderr.toString().trim()}`);
+  const { scale } = JSON.parse(run.stdout.toString().trim().split("\n").at(-1)!) as { scale: number };
+  return { ...decodePng(readFileSync(out)), scale };
 }
 
 /** Device-pixel box of everything that differs from the window background, or undefined if nothing does. */
@@ -207,15 +210,24 @@ async function captureOne(name: string): Promise<Preview> {
   const { code, fullWindow } = toPreviewModule(name, readFileSync(resolve(examplesDir, name + ".tsx"), "utf8"));
   const file = resolve(generatedDir, name + ".tsx");
   writeFileSync(file, code);
-  const mod = (await import(file)) as { preview: () => VNode };
-  const dark = await render(mod.preview, fullWindow, darkTheme, name);
-  const light = await render(mod.preview, fullWindow, lightTheme, name);
+  let dark: Frame;
+  let light: Frame;
+  if (nativeOnly.has(name)) {
+    dark = renderNative(file, "dark");
+    light = renderNative(file, "light");
+  } else {
+    const mod = (await import(file)) as { preview: () => VNode };
+    dark = await render(mod.preview, fullWindow, darkTheme, name);
+    light = await render(mod.preview, fullWindow, lightTheme, name);
+  }
+  const scale = dark.scale;
+  if (light.scale !== scale) throw new Error("light and dark frames differ in scale");
   let x0 = 0;
   let y0 = 0;
   let x1 = dark.width;
   let y1 = dark.height;
   let contentLeft = 0;
-  let contentRight = dark.width / SCALE;
+  let contentRight = dark.width / scale;
   if (!fullWindow) {
     // One crop for both themes (the union of what each painted), so either poster lines up with the live canvas.
     const boxes = [paintedBox(dark), paintedBox(light)].filter((box) => box !== undefined);
@@ -225,7 +237,7 @@ async function captureOne(name: string): Promise<Preview> {
     const maxX = Math.max(...boxes.map((box) => box[2]));
     const maxY = Math.max(...boxes.map((box) => box[3]));
     // Work in CSS pixels so the crop is a whole number of them at either scale.
-    const css = (value: number) => value / SCALE;
+    const css = (value: number) => value / scale;
     const height = css(maxY - minY + 1) + PAD * 2;
     // The painted content plus padding, at least MIN wide: thumbnails show only this part of the full-width poster.
     const growX = Math.max(0, MIN[0] - (css(maxX - minX + 1) + PAD * 2)) / 2;
@@ -235,8 +247,8 @@ async function captureOne(name: string): Promise<Preview> {
     const top = Math.max(0, Math.floor(css(minY) - PAD - growY));
     const bottom = Math.min(css(dark.height), Math.ceil(css(maxY + 1) + PAD + growY));
     // Full width: the stage spans the docs column, so the poster does too; only the height is cropped.
-    y0 = top * SCALE;
-    y1 = bottom * SCALE;
+    y0 = Math.round(top * scale);
+    y1 = Math.min(dark.height, Math.round(bottom * scale));
   }
   const width = x1 - x0;
   const height = y1 - y0;
@@ -245,12 +257,12 @@ async function captureOne(name: string): Promise<Preview> {
     writeFileSync(resolve(outDir, name + suffix + ".png"), encodePng(cropRgba(frame.rgba, frame.width, x0, y0, width, height), width, height));
   }
   return {
-    width: width / SCALE,
-    height: height / SCALE,
-    left: x0 / SCALE,
-    top: y0 / SCALE,
-    frameWidth: dark.width / SCALE,
-    frameHeight: dark.height / SCALE,
+    width: width / scale,
+    height: height / scale,
+    left: x0 / scale,
+    top: y0 / scale,
+    frameWidth: dark.width / scale,
+    frameHeight: dark.height / scale,
     contentLeft,
     contentWidth: contentRight - contentLeft,
   };
@@ -266,6 +278,8 @@ async function captureAll(selected: string[]): Promise<void> {
     .map((file) => basename(file, ".tsx"))
     .filter((name) => selected.length === 0 || selected.includes(name))
     .sort();
+  // The Model example's "models/Fox.glb": the sample the core repository's examples use.
+  if (names.some((name) => nativeOnly.has(name))) cpSync(resolve(website, "../examples/assets/models"), resolve(nativeDir, "models"), { recursive: true });
   const manifest: Record<string, Preview> =
     selected.length && existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) : {};
   const failures: string[] = [];

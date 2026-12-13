@@ -3637,6 +3637,12 @@ body:has(.docs) .nav {
   color: var(--screen-muted);
 }
 
+.playground-credit {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
 .playground-reset {
   flex: none;
   align-self: stretch;

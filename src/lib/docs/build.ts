@@ -76,6 +76,8 @@ export function buildComponentDoc(name: string): ComponentDoc | undefined {
     common: component.common,
     types: component.types.filter((type) => types[type]).map((type) => ({ name: type, code: types[type] })),
     preview: previewFor(name),
+    nativeOnly: found.category.nativeOnly ?? false,
+    credit: found.entry.credit,
     prev: link(orderedNames[index - 1]),
     next: link(orderedNames[index + 1]),
   };

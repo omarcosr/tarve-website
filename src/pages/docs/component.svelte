@@ -28,7 +28,7 @@
     </div>
   </header>
 
-  <Playground name={doc.name} poster={doc.preview} />
+  <Playground name={doc.name} poster={doc.preview} nativeOnly={doc.nativeOnly} credit={doc.credit} />
 
   <section class="doc-section">
     <h2 id="import">Import</h2>

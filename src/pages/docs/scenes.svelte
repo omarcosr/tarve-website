@@ -73,7 +73,7 @@
     <div class="doc-prose">
       <p>The scene's picture is composited into the Vello frame without a copy. Windows on the D3D11 or CPU renderer render it on a fallback GPU device and read the picture back.</p>
       <p><code>onError(&#123; message &#125;)</code> on <code>&lt;scene></code> reports a scene that cannot render: a library built without 3D, no GPU, a failure inside the 3D renderer. It then shows nothing until the app changes its scene settings or its entities, when it tries again, as an image given a new <code>src</code>; a change of the box's style or layout alone does not. <code>&lt;model></code>, <code>&lt;mesh></code> and <code>&lt;instances></code> take their own <code>onError</code> for a file or texture that cannot load.</p>
-      <p>3D is the <code>scene3d</code> feature of the native library (Bevy 0.20.1), on by default; it adds about 42.7 MB to the library. <code>tarve build</code> adds it when the app uses a scene. The live examples on this site run Tarve in WebAssembly, which has no 3D: a scene there is an empty box.</p>
+      <p>3D is the <code>scene3d</code> feature of the native library (Bevy 0.20.1), on by default; it adds about 42.7 MB to the library. <code>tarve build</code> adds it when the app uses a scene. The live examples on this site run Tarve in WebAssembly, which has no 3D: the 3D component pages show a still captured from the native runtime instead.</p>
     </div>
   </section>
 </article>

@@ -1,6 +1,8 @@
 export interface CatalogEntry {
   name: string;
   summary: string;
+  /** Attribution for third-party material in the example's render. */
+  credit?: string;
   preview?: import("./types").PreviewImage;
 }
 
@@ -8,6 +10,8 @@ export interface CatalogCategory {
   id: string;
   title: string;
   description: string;
+  /** The WebAssembly playground cannot run these (it has no 3D): their pages show the native render alone. */
+  nativeOnly?: boolean;
   items: CatalogEntry[];
 }
 
@@ -46,6 +50,7 @@ export const catalog: CatalogCategory[] = [
       { name: "Label", summary: "A form label with required and disabled states; a control inside it lies in its line of text." },
       { name: "Kbd", summary: "Renders a keyboard key or shortcut." },
       { name: "Image", summary: "Displays files, URLs, encoded bytes or raw RGBA pixels, turned as their EXIF orientation says." },
+      { name: "Surface", summary: "A box another renderer presents into (a video player, a game engine), with Tarve UI drawn on top." },
       { name: "Avatar", summary: "A circular user image with a text fallback." },
       { name: "Icon", summary: "Built-in stroke icons, or any icon from an SVG node list." },
       { name: "Svg", summary: "A declarative SVG canvas rendered natively." },
@@ -165,13 +170,18 @@ export const catalog: CatalogCategory[] = [
     id: "scene",
     title: "3D scene",
     description: "A native 3D scene in a laid-out box and the entities inside it: camera, lights, meshes, glTF models and instanced copies.",
+    nativeOnly: true,
     items: [
       { name: "Scene", summary: "A laid-out box that renders the 3D entities inside it, composited into the window." },
       { name: "Group", summary: "Moves, turns and scales the entities inside it together." },
       { name: "Camera", summary: "Views the scene, perspective or orthographic, with an optional orbit drag." },
       { name: "Light", summary: "A directional, point or spot light, optionally casting shadows." },
       { name: "Mesh", summary: "A built-in shape (box, sphere, plane, cylinder, torus, capsule) with a material." },
-      { name: "Model", summary: "A glTF or GLB file, with its animation clips." },
+      {
+        name: "Model",
+        summary: "A glTF or GLB file, with its animation clips.",
+        credit: "Fox from the Khronos glTF Sample Assets: model by PixelMannen (CC0 1.0), rigging and animation © 2014 tomkranis (CC BY 4.0), glTF conversion © 2017 AsoboStudio and scurest (CC BY 4.0).",
+      },
       { name: "Instances", summary: "Many copies of one shape in one GPU-instanced draw, picked per copy." },
     ],
   },

@@ -45,6 +45,9 @@ export interface ComponentDoc {
   common: string[];
   types: { name: string; code: string }[];
   preview?: PreviewImage;
+  /** The WebAssembly playground cannot run the example: the page shows the native render alone. */
+  nativeOnly: boolean;
+  credit?: string;
   prev?: DocLink;
   next?: DocLink;
 }

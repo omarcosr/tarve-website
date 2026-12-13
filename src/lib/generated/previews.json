@@ -139,6 +139,16 @@
     "contentLeft": 189,
     "contentWidth": 480
   },
+  "Camera": {
+    "width": 858.4,
+    "height": 340.8,
+    "left": 0,
+    "top": 190.4,
+    "frameWidth": 858.4,
+    "frameHeight": 720,
+    "contentLeft": 188,
+    "contentWidth": 481
+  },
   "Card": {
     "width": 858,
     "height": 286,
@@ -379,6 +389,16 @@
     "contentLeft": 179,
     "contentWidth": 500
   },
+  "Group": {
+    "width": 858.4,
+    "height": 340.8,
+    "left": 0,
+    "top": 190.4,
+    "frameWidth": 858.4,
+    "frameHeight": 720,
+    "contentLeft": 188,
+    "contentWidth": 481
+  },
   "HoverCard": {
     "width": 858,
     "height": 221,
@@ -439,6 +459,16 @@
     "contentLeft": 189,
     "contentWidth": 480
   },
+  "Instances": {
+    "width": 858.4,
+    "height": 344.8,
+    "left": 0,
+    "top": 186.4,
+    "frameWidth": 858.4,
+    "frameHeight": 720,
+    "contentLeft": 188,
+    "contentWidth": 481
+  },
   "Item": {
     "width": 858,
     "height": 221,
@@ -467,6 +497,16 @@
     "frameWidth": 858,
     "frameHeight": 720,
     "contentLeft": 189,
+    "contentWidth": 481
+  },
+  "Light": {
+    "width": 858.4,
+    "height": 340.8,
+    "left": 0,
+    "top": 190.4,
+    "frameWidth": 858.4,
+    "frameHeight": 720,
+    "contentLeft": 188,
     "contentWidth": 481
   },
   "Line": {
@@ -529,6 +569,16 @@
     "contentLeft": 233,
     "contentWidth": 480
   },
+  "Mesh": {
+    "width": 858.4,
+    "height": 300.8,
+    "left": 0,
+    "top": 210.4,
+    "frameWidth": 858.4,
+    "frameHeight": 720,
+    "contentLeft": 188,
+    "contentWidth": 481
+  },
   "Message": {
     "width": 858,
     "height": 221,
@@ -558,6 +608,16 @@
     "frameHeight": 720,
     "contentLeft": 0,
     "contentWidth": 858
+  },
+  "Model": {
+    "width": 858.4,
+    "height": 340.8,
+    "left": 0,
+    "top": 190.4,
+    "frameWidth": 858.4,
+    "frameHeight": 720,
+    "contentLeft": 188,
+    "contentWidth": 481
   },
   "NativeSelect": {
     "width": 858,
@@ -699,6 +759,16 @@
     "contentLeft": 190,
     "contentWidth": 480
   },
+  "Scene": {
+    "width": 858.4,
+    "height": 340.8,
+    "left": 0,
+    "top": 190.4,
+    "frameWidth": 858.4,
+    "frameHeight": 720,
+    "contentLeft": 188,
+    "contentWidth": 481
+  },
   "Scroll": {
     "width": 858,
     "height": 305,
@@ -788,6 +858,16 @@
     "frameHeight": 720,
     "contentLeft": 189,
     "contentWidth": 481
+  },
+  "Surface": {
+    "width": 858,
+    "height": 316,
+    "left": 0,
+    "top": 202,
+    "frameWidth": 858,
+    "frameHeight": 720,
+    "contentLeft": 179,
+    "contentWidth": 500
   },
   "Svg": {
     "width": 858,

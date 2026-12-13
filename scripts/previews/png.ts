@@ -1,4 +1,4 @@
-import { deflateSync } from "node:zlib";
+import { deflateSync, inflateSync } from "node:zlib";
 
 const CRC_TABLE = new Uint32Array(256).map((_, n) => {
   let c = n;
@@ -40,6 +40,52 @@ export function encodePng(rgba: Uint8Array, width: number, height: number): Buff
     chunk("IDAT", deflateSync(raw, { level: 9 })),
     chunk("IEND", new Uint8Array()),
   ]);
+}
+
+/** Decodes an 8-bit, non-interlaced RGB or RGBA PNG (what the native `app.capture` writes) to RGBA8. */
+export function decodePng(png: Uint8Array): { rgba: Uint8Array; width: number; height: number } {
+  const view = Buffer.from(png.buffer, png.byteOffset, png.byteLength);
+  const width = view.readUInt32BE(16);
+  const height = view.readUInt32BE(20);
+  const [depth, colorType, , , interlace] = view.subarray(24, 29);
+  if (depth !== 8 || (colorType !== 2 && colorType !== 6) || interlace !== 0) throw new Error(`unsupported PNG (depth ${depth}, colour type ${colorType}, interlace ${interlace})`);
+  const channels = colorType === 6 ? 4 : 3;
+  const idat: Uint8Array[] = [];
+  for (let at = 8; at < view.length; ) {
+    const length = view.readUInt32BE(at);
+    if (view.toString("ascii", at + 4, at + 8) === "IDAT") idat.push(view.subarray(at + 8, at + 8 + length));
+    at += 12 + length;
+  }
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = width * channels;
+  const lines = new Uint8Array(stride * height);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    const line = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+    for (let x = 0; x < stride; x++) {
+      const a = x >= channels ? lines[y * stride + x - channels]! : 0;
+      const b = y > 0 ? lines[(y - 1) * stride + x]! : 0;
+      const c = x >= channels && y > 0 ? lines[(y - 1) * stride + x - channels]! : 0;
+      let predictor: number;
+      switch (filter) {
+        case 0: predictor = 0; break;
+        case 1: predictor = a; break;
+        case 2: predictor = b; break;
+        case 3: predictor = (a + b) >> 1; break;
+        case 4: {
+          const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c);
+          predictor = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+          break;
+        }
+        default: throw new Error(`bad PNG filter ${filter}`);
+      }
+      lines[y * stride + x] = (line[x]! + predictor) & 0xff;
+    }
+  }
+  if (channels === 4) return { rgba: lines, width, height };
+  const rgba = new Uint8Array(width * height * 4);
+  for (let i = 0, j = 0; i < lines.length; i += 3, j += 4) rgba.set([lines[i]!, lines[i + 1]!, lines[i + 2]!, 255], j);
+  return { rgba, width, height };
 }
 
 /** Copies a rectangle out of an RGBA8 image. */
