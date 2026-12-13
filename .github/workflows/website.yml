@@ -27,7 +27,7 @@ jobs:
   check:
     name: Typecheck, docs and playground
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
 
     steps:
       - name: Checkout omarcosr/tarve
@@ -63,6 +63,21 @@ jobs:
       - name: Typecheck
         working-directory: website
         run: bun run typecheck
+
+      # docs:check type-checks the playground, which imports the generated WebAssembly bindings.
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+
+      # Must match the wasm-bindgen crate version in the core's native/Cargo.lock.
+      - name: Install wasm-bindgen
+        run: cargo install wasm-bindgen-cli --version 0.2.129 --locked
+
+      - name: WebAssembly runtime
+        working-directory: website
+        run: bun run build:wasm
 
       - name: API surface and docs catalog
         working-directory: website
